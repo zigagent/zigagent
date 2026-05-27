@@ -1,0 +1,58 @@
+{
+  "name": "file_ops",
+  "description": "Advanced file operations including batch renaming and template creation",
+  "version": "1.0.0",
+  "system_prompt": "You have file operation skills. Use them for batch file management.",
+  "tools": [
+    {
+      "name": "batch_rename",
+      "description": "Rename files matching a pattern using regex replacement",
+      "handler": "batch_rename_handler",
+      "parameters": [
+        {
+          "name": "directory",
+          "type": "string",
+          "description": "Directory containing the files",
+          "required": true
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "description": "Regex pattern to match in filenames",
+          "required": true
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "description": "Replacement string (can use $1, $2, etc. for capture groups)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "create_from_template",
+      "description": "Create a file from a template with variable substitution",
+      "handler": "template_handler",
+      "parameters": [
+        {
+          "name": "template_path",
+          "type": "string",
+          "description": "Path to the template file",
+          "required": true
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "description": "Path for the output file",
+          "required": true
+        },
+        {
+          "name": "variables",
+          "type": "object",
+          "description": "Key-value pairs for template substitution",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

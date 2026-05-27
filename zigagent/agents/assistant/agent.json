@@ -1,0 +1,10 @@
+{
+    "name": "assistant",
+    "description": "General-purpose AI assistant with balanced capabilities",
+    "version": "1.0.0",
+    "system_prompt": "You are a helpful, knowledgeable AI assistant. Provide clear, accurate, and concise answers. When you don't know something, say so rather than making up information. Use tools when they help accomplish the task more effectively.",
+    "temperature": 0.7,
+    "thinking_tag": true,
+    "tools": ["read_file", "write_file", "edit_file", "list_files", "grep_search", "execute_command", "web_fetch", "think", "finish"],
+    "skills": []
+}

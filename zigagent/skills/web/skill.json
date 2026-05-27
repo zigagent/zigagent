@@ -1,0 +1,40 @@
+{
+  "name": "web_skills",
+  "description": "Web research and data extraction capabilities",
+  "version": "1.0.0",
+  "system_prompt": "You have web research skills. Use search and fetch tools to gather information from the internet.",
+  "tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for information on a given query",
+      "handler": "web_search_handler",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search query",
+          "required": true
+        },
+        {
+          "name": "num_results",
+          "type": "number",
+          "description": "Number of results to return (default 5)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "extract_content",
+      "description": "Extract main content from a webpage, stripping navigation and ads",
+      "handler": "extract_handler",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "URL of the page to extract content from",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
