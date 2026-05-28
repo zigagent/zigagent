@@ -3,8 +3,12 @@ const json = std.json;
 const types = @import("types.zig");
 const io = @import("io_compat.zig");
 
+// Define the public API for agent definitions,
+// re-exporting the AgentDefinition type and providing a loader for it.
 const AgentDefinition = types.AgentDefinition;
 
+// AgentDefLoader is responsible for loading agent
+// definitions from JSON files on disk.
 pub const AgentDefLoader = struct {
     allocator: std.mem.Allocator,
 
